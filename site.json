@@ -1,0 +1,34 @@
+{
+ "title": "Collabs",
+ "tagline": "Small games built from ideas pitched by invited collaborators. Each one runs in a phone or computer browser. The first games are on the way.",
+ "base": "https://david-i-schwartz.github.io/collabs/",
+ "accent": "#B5542D",
+ "foot": "Each game is one HTML file that runs in your browser. Nothing you do in a game is uploaded.",
+ "sections": [
+  {
+   "name": "Games",
+   "blurb": "Games made from pitched ideas, once the person who pitched each one has tried it and said yes."
+  }
+ ],
+ "readme": [
+  "# collabs",
+  "Small browser games built from ideas pitched by invited collaborators.",
+  "",
+  "Site: https://david-i-schwartz.github.io/collabs/",
+  "",
+  "## Games",
+  "",
+  "__APPS__",
+  "",
+  "## How it works",
+  "",
+  "- People Dave Schwartz invites pitch a game idea. Approved ideas are built as single-file HTML games that follow `HOUSE-RULES.md`.",
+  "- `src/` holds the published copy of each game, one HTML file each. `site.json` lists them.",
+  "- `node tools/cli.js site site.json .` builds a folder for each game and the front page. To add, update or remove a game, follow `AGENTS.md`.",
+  "",
+  "## License",
+  "",
+  "The build tools in `tools/` are licensed under the GNU General Public License v3.0 (see `LICENSE`). Terms for the games themselves, which grow out of collaborators' ideas, are still being worked out; until they're settled, ask before reusing a game."
+ ],
+ "apps": []
+}
