@@ -1,7 +1,16 @@
 {
  "title": "Collabs",
  "tagline": "Small games built from ideas pitched by invited collaborators. Each one runs in a phone or computer browser. The first games are on the way.",
+ "app": {
+  "name": "Collabs",
+  "short": "Collabs",
+  "blurb": "every game behind one icon",
+  "version": "0.1.0",
+  "date": "29 Dec 2026",
+  "changes": "One bar at the top of every page, with Instructions, Saves, Credits, and Share, and a Show Me How page for adding Collabs to a Home Screen."
+ },
  "base": "https://david-i-schwartz.github.io/collabs/",
+ "share": true,
  "accent": "#B5542D",
  "foot": "Each game is one HTML file that runs in your browser. Nothing you do in a game is uploaded.",
  "sections": [

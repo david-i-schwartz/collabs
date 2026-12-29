@@ -47,7 +47,7 @@ const HOOK={load:[],start:[],sync:[],refresh:[],compose:[],after:[],resize:[]};
 /* ---------- settings: defaults, allowed choices and number limits, gathered from each part and from the app ---------- */
 const DEF={tap:'inspect',ui:{}},CHOICES={tap:['inspect']},LIMITS={},TIDY=[];
 function addSettings(def,choices,limits,tidyFn){
-  (function deep(d,s){for(const k in s){if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
+  (function deep(d,s){for(const k in s){if(k==='__proto__'||k==='constructor'||k==='prototype')continue;if(s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k])){if(!d[k]||typeof d[k]!=='object')d[k]={};deep(d[k],s[k])}else d[k]=s[k]}})(DEF,def||{});
   for(const k in choices||{})CHOICES[k]=[...new Set([...(CHOICES[k]||[]),...choices[k]])];
   Object.assign(LIMITS,limits||{});if(tidyFn)TIDY.push(tidyFn);
 }
@@ -112,17 +112,6 @@ function sync(){
 function refresh(){for(const f of HOOK.refresh)f();if(APP.onRefresh)APP.onRefresh()}
 
 /* ---------- files ---------- */
-/* hand a file to the person: through the host's save box where there is one, otherwise as an ordinary download. True if it went. */
-async function saveFile(name,blob,msg){
-  let dl=null;
-  try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(e){}
-  if(dl){
-    try{await dl.save({filename:name,data:blob});msg.textContent='Saved '+name+'.';return true}
-    catch(e){msg.textContent=e&&e.code==='declined'?'Save cancelled.':'Saving isn’t available here. Open the page in your browser instead.';return false}
-  }
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);msg.textContent='Downloaded '+name+'.';return true;
-}
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 const fileBase=()=>{const n=$('projName');return slug(n&&n.value.trim()||'')||slug(SPEC.code+' '+SPEC.unit.one+'s')||'app'};
 /* a CSV cell: quoted when needed, and never read as a formula by a spreadsheet */
@@ -145,8 +134,8 @@ function start(){
   st=tidy(store.get(KEY+'settings'));
   for(const f of HOOK.load)f();
   specText();
-  /* a help tip can have more than one ? button: they open and close it together. A ? in a section's heading sits inside
-     its <summary>, so its click stops there: it opens the help (and the section, if folded) without folding the section. */
+  /* a help tip can have more than one ? button: they open and close it together. A section's ? sits just after its <summary>
+     (core 1.7.2); one still inside a <summary> (an old page) stops its click there, so it doesn't fold the section. */
   document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',ev=>{if(b.closest('summary')){ev.preventDefault();ev.stopPropagation()}
     const id=b.getAttribute('aria-controls'),t=$(id);if(!t)return;const open=t.hidden||!!t.closest('details:not([open])');t.hidden=!open;if(open)reveal(t);
     document.querySelectorAll('.q[aria-controls="'+id+'"]').forEach(x=>x.setAttribute('aria-expanded',String(open)))}));
@@ -155,5 +144,5 @@ function start(){
   for(const f of HOOK.start)f();
   if(APP.onStart)APP.onStart();
   rebuild();
-  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version});
+  homeHint({code:SPEC.code,name:SPEC.name,url:SPEC.homeUrl||'',key:KEY,mount:$('homeHow'),version:SPEC.version,slots:true});
 }

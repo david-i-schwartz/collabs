@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#B5542D">
 <title>Collabs</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Collabs">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="icon" href="icon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-/* Core stylesheet of HTML App Generator apps. It grew from the stylesheet FIG and BIG share.
+/* Core stylesheet of apps made with Manifest (formerly HTML App Generator). It grew from the stylesheet FIG and BIG share.
    The app's accent colours come after it, then the app's own styles (APP CSS). */
 
 :root{
@@ -29,6 +32,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 header{max-width:1180px;margin:0 auto;padding:18px 16px 2px}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.1;margin:0 0 4px;letter-spacing:-0.01em;font-weight:800}
 header p{margin:0;color:var(--muted);max-width:62ch}
+.hub-top{margin:0 0 8px}   /* core 1.7: opened from the launcher, ‹ DIS starts the header (house rule 10) */
 .wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
@@ -86,12 +90,12 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;margin:6px 0}
 .row label{color:var(--muted);font-size:15px}
 .row output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-input[type=range]{width:100%;min-height:28px;accent-color:var(--accent)}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--accent)}   /* 44 px tall to tap (house rule 6; 28 px before 1.10.4) */
 #cropWrap{display:flex;justify-content:center;margin:8px 0 4px;background:var(--vp);border-radius:12px;padding:8px}
 #cropCv{display:block;touch-action:none;cursor:crosshair;border-radius:4px;max-width:100%}
 /* the ? help button: a 24 px circle inside a 44 px touch target (house rule 6); the transparent border is the extra target */
 .q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px -10px -10px -4px;vertical-align:middle;border-radius:50%;border:10px solid transparent;background:var(--chip);background-clip:padding-box;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font:700 13px/1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:0}
-.q[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.q[aria-expanded="true"]{background-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
 .q:focus-visible{outline-offset:-8px}
 .tip{background:var(--chip);border-radius:10px;padding:8px 12px;margin:4px 0 8px}
 .tip p{margin:0 0 6px}.tip p:last-child{margin:0}
@@ -104,6 +108,8 @@ details summary{cursor:pointer;font-size:19px;font-weight:750}
 details.mini{margin-top:12px}
 details.mini summary{font-size:16px;font-weight:700;min-height:44px;display:list-item;padding:10px 0;line-height:24px}
 details.mini summary span{font-weight:400;font-size:14px;color:var(--muted)}
+details.mini>summary h3{display:inline;font:inherit;margin:0}
+.group>details.mini{border-top:1px solid var(--line);margin-top:10px}
 textarea{width:100%;height:170px;margin-top:10px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:8px;resize:vertical}
 #imgMsg,#copyMsg{font-size:14px;color:var(--muted)}
 button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
@@ -188,10 +194,17 @@ details.group>summary h2{display:inline;margin:0;line-height:inherit}
 details.group>summary .sub{font-weight:400}
 details.group>summary::marker{color:var(--muted)}
 details.group>summary::-webkit-details-marker{color:var(--muted)}
+/* core 1.7.2: a section's ? comes right after its </summary> (a button can't sit inside the summary, which is a button itself),
+   and shows at the end of the heading's row while the section is open. Folded, the section shows only its heading. */
+details.group,details.mini,details[data-ui]{position:relative}
+details.group>summary{padding-right:38px}
+details>.q.fq{position:absolute;top:0;right:-10px;margin:0}
+details.group>.q.fq{top:4px;right:6px}
 :root{--accent:#B5542D;--accent-ink:#FFFFFF}
 .list{display:grid;gap:12px;max-width:760px;margin:0 auto;padding:0 16px}
 .app{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;min-height:44px}
 .app img{border-radius:14px}.app b{display:block;font-size:17px;margin-bottom:2px}
+.app .away{display:block;margin-top:4px;font-size:13px}
 .app:hover,.app:focus-visible{border-color:var(--accent)}
 .app:focus-visible,.jump a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:6px auto 4px;padding:0 16px}
@@ -203,45 +216,82 @@ details.group>summary::-webkit-details-marker{color:var(--muted)}
 .sec>h2{margin-bottom:6px}
 .ic{display:inline-flex;vertical-align:-5px;width:22px;height:22px;margin:0 2px}.ic svg{width:100%;height:100%}
 .howto{max-width:760px;margin:10px auto 4px;padding:0 16px}
-.howto>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:650;cursor:pointer;list-style:none}
-.howto>summary::-webkit-details-marker,.dev>summary::-webkit-details-marker{display:none}
-.howto>summary::after{content:"";width:8px;height:8px;margin-left:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.howto[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.howto-body{margin-top:10px}.howto-body>p:first-child{margin-top:0}.howto[open]{margin-bottom:14px}
+.dev>summary::-webkit-details-marker{display:none}
+.howto{scroll-margin-top:62px}.howto:focus{outline:none}
+#ribbon{--rb:#fff;--rbi:#1D2230;--rbl:#D5DAE3;--rbc:#E3E8EF;--rba:#3D4FB5;--rbm:#5B6375;position:sticky;top:0;left:0;right:0;z-index:50;flex:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--rb);color:var(--rbi);border:0;border-bottom:1px solid var(--rbl);border-radius:0;box-shadow:none;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;box-sizing:border-box;max-width:none;user-select:none;-webkit-user-select:none}
+#ribbon *{box-sizing:border-box}#ribbon [hidden]{display:none!important}
+#ribbon.in-app{position:relative}#ribbon.in-game{position:fixed}
+#ribbon .rb-row{display:flex;align-items:center;gap:4px;max-width:760px;margin:0 auto;padding:4px 8px}
+#ribbon.in-app .rb-row{max-width:1180px}
+#ribbon .rb-row>a,#ribbon .rb-row>button,#ribbon-share .rb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--rbi);font:650 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;flex:none}
+#ribbon .rb-mid{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:var(--rbm);font-size:15px}#ribbon .rb-mid b{color:var(--rbi)}
+#ribbon svg{width:20px;height:20px;flex:none;display:block}
+#ribbon .rb-row>button[aria-expanded="true"]{background:var(--rbi);color:var(--rb)}
+#ribbon .rb-row>a:hover,#ribbon .rb-row>button[aria-expanded="false"]:hover,#ribbon-share .rb-b:hover{background:var(--rbc)}
+#ribbon a:focus-visible,#ribbon button:focus-visible,#ribbon input:focus-visible{outline:3px solid var(--rba);outline-offset:-2px}
+#ribbon-share{position:absolute;right:8px;top:calc(100% + 6px);width:min(360px,calc(100vw - 16px));padding:14px;background:var(--rb);color:var(--rbi);border:1px solid var(--rbl);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.28);font-size:15px}
+#ribbon-share p{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--rbi)}#ribbon-share .rb-h{font-weight:700;font-size:17px;margin-bottom:4px}#ribbon-share .rb-s{color:var(--rbm);font-size:14px;margin:10px 0 0;min-height:1.4em}
+#ribbon-share input{display:block;width:100%;height:44px;margin:0 0 10px;padding:0 10px;border:1px solid var(--rbl);border-radius:10px;background:var(--rbc);color:var(--rbi);font:16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ribbon-share .rb-acts{display:flex;flex-wrap:wrap;gap:8px}#ribbon-share .rb-b{border:1px solid var(--rbl)}
+#ribbon .rb-sp{flex:1}
+#ribbon .rb-logo{width:auto;height:20px;overflow:visible}#ribbon .rb-home{display:inline-flex;align-items:center;flex:none;height:44px;padding:0 10px 0 4px}#ribbon .rb-home .rb-logo{height:30px}#ribbon .rb-logo path{fill:var(--c);stroke:var(--c);stroke-width:.8}
+@media (max-width:480px){#ribbon .rb-home{padding:0 4px 0 6px}#ribbon .rb-home .rb-logo{height:24px}#ribbon .rb-row{gap:0;padding:4px}#ribbon .rb-row>a,#ribbon .rb-row>button{padding:0 9px;font-size:15px;gap:5px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root:not([data-theme="light"]) #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}}
+:root[data-theme="dark"] #ribbon{--rb:#1C2029;--rbi:#E7EAF0;--rbl:#2E3442;--rbc:#262B36;--rba:#8FA0FF;--rbm:#9AA3B5}:root[data-theme="dark"] #ribbon .rb-logo path{fill:var(--d);stroke:var(--d)}
+@media print{#ribbon{display:none}}
+#ribbon .full>button:not(.rb-new){flex-direction:column;gap:3px;padding:0 5px;font-size:11px;font-weight:600}
+#ribbon .two .rb-back{padding:0 4px 0 6px}#ribbon .two .rb-logo,#ribbon .two .rb-home .rb-logo{height:20px}
+#ribbon .fit1>button:not(.rb-new){padding:0 3px}#ribbon .fit1 .rb-home{padding:0 2px 0 4px}#ribbon .fit1 .rb-home .rb-logo{height:20px}#ribbon .two.fit1 .rb-logo,#ribbon .two.fit1 .rb-home .rb-logo{height:17px}
+#ribbon .fit2>button:not(.rb-new){padding:0 1px}#ribbon .fit2>.rb-back{padding:0 2px 0 4px}#ribbon .two.fit2 .rb-logo,#ribbon .two.fit2 .rb-home .rb-logo{height:15px}
+#ribbon .fit3>.rb-home{display:none}#ribbon .fit3 .rb-back .rb-logo{height:16px}
+#ribbon .fit4>.rb-back .rb-logo{display:none}
+#ribbon .fit5 .rb-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.howto-body{margin-top:10px}.howto-body>h2:first-child{margin-top:0}
 .dev{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
 .dev>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer;list-style:none}
 .dev>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-right:4px;flex:none}
 .dev[open]>summary::before{transform:rotate(45deg)}
 .dev .this{font-weight:400;font-size:13px;color:var(--muted);margin-left:auto}
 .dev ol{margin:0;padding:0 14px 4px 36px}.dev li{margin:6px 0}.dev>.sub{padding:0 14px 12px}
-.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
-.howto summary:focus-visible,.more a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.dis{max-width:760px;margin:22px auto 0;padding:0 16px}.dis>details{margin:0 0 12px}
-.dis summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}.dis summary::-webkit-details-marker{display:none}
-.dis summary h2{margin:0;flex:1}.dis summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.dis details[open]>summary::after{transform:rotate(-135deg)}.dis details>*{box-sizing:border-box}
+#credits .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev li ul{margin:4px 0 0;padding-left:18px}.dev .show{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--ink)}.dev>.sub:has(.show){padding-bottom:0}
+.howto summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .dis h3{margin:16px 0 4px}.dis select{min-height:44px;max-width:100%;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .dis .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.dis .btn{display:inline-flex;align-items:center}
 .dis .pick input{font-size:16px}.dis .msg{min-height:1.5em;margin:4px 0}.inst{max-width:760px;margin:6px auto;padding:0 16px}
-.more{max-width:760px;margin:22px auto 0;padding:0 16px}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
-header,.foot{max-width:760px}
+header{max-width:760px}body{padding-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;max-width:760px;margin:10px auto 0;padding:0 16px}
+.tile{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 14px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
+.tile b{font-size:18px}.tile .n{margin-top:auto;padding-top:6px;font-size:13px;color:var(--muted)}
+.tile:hover,.tile:focus-visible{border-color:var(--c,var(--accent))}.tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:760px;margin:14px auto 4px;padding:0 16px}
+.find label{font-weight:650}.find input{flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.find input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#found{margin-top:10px}.found-msg{max-width:760px;margin:8px auto 0;padding:0 16px}
+.app[hidden]{display:none}
+#fresh-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw}#fresh-toast:empty{display:none}
 </style>
 </head>
 <body>
-<header>
-  <h1>Collabs</h1>
-  <p>Small games built from ideas pitched by invited collaborators. Each one runs in a phone or computer browser. The first games are on the way.</p>
-</header>
-<main>
-  <details class="howto" id="instructions">
-    <summary><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/></svg></span>Instructions</summary>
+<nav id="ribbon" class="sitebar" aria-label="Collabs">
+  <div class="rb-row full"><button type="button" class="rb-new" aria-label="Get the newest version of Collabs" hidden>↻</button><span class="rb-sp"></span><button type="button" aria-expanded="false" aria-controls="instructions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.8v13.4c4-.3 7 .2 9 1.8 2-1.6 5-2.1 9-1.8V4.8c-4-.3-7 .2-9 1.7z"/><path d="M12 6.5V20"/></svg><span class="rb-w">Instructions</span></button><button type="button" aria-expanded="false" aria-controls="saves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h10l4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span class="rb-w">Saves</span></button><button type="button" aria-expanded="false" aria-controls="credits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 2.6-6.3 6.5-6.3s6.5 2.3 6.5 6.3"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.3c2.3.8 3.5 2.8 3.5 5.7"/></svg><span class="rb-w">Credits</span></button><button type="button" class="rb-share" data-share aria-expanded="false" aria-label="Share Collabs" data-url="https://david-i-schwartz.github.io/collabs/" data-title="Collabs" data-text="Small games built from ideas pitched by invited collaborators. Each one runs in a phone or computer browser. The first games are on the way."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.4 10.7l6.8-3.9M8.4 13.3l6.8 3.9"/></svg><span class="rb-w">Share</span></button></div>
+  <div id="ribbon-share" role="group" aria-label="Share Collabs" hidden>
+    <p class="rb-h">Share Collabs</p>
+    <p>This sends a link to this page and everything on it.</p>
+    <input type="text" readonly value="https://david-i-schwartz.github.io/collabs/" aria-label="Link to Collabs">
+    <div class="rb-acts"><button type="button" class="rb-b" data-by="copy">Copy Link</button><a class="rb-b" data-by="email" href="#">Email</a><a class="rb-b" data-by="text" href="#">Text Message</a><button type="button" class="rb-b" data-by="close">Close</button></div>
+    <p class="rb-s" role="status"></p>
+  </div>
+</nav>
+<noscript><style>.howto[hidden]{display:block!important}.sitebar button{display:none!important}</style></noscript>
+<section class="howto" id="instructions" aria-label="Instructions" tabindex="-1" hidden>
     <div class="howto-body group">
-      <p>Tap an app to open it. To keep them all on your phone or tablet, add this page to your Home Screen once: every app then opens from its icon.</p>
+      <h2>Instructions</h2>
+      <p>Tap an app to open it. To keep them all on your phone or tablet, add this page to your Home Screen once: it gets one icon, Collabs, and every app opens from it.</p>
       <details class="dev" data-dev="ios">
         <summary>iPhone or iPad</summary>
         <ol>
           <li>Open this page in <b>Safari</b> or <b>Chrome</b>. If it opened inside Gmail, Facebook, Instagram or another app, tap that app’s menu (<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></span> three dots or <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/></svg></span> a compass) and choose <b>Open in Safari</b>. It may say Open in Browser.</li>
-          <li>Find <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/></svg></span> <b>Share</b>, a square with an arrow pointing up.
+          <li>Find <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H6v9h12v-9h-1"/></svg></span> <b>Share</b>, a square with an arrow pointing up. It’s in the browser’s own bar. (Share at the top of this page only sends someone a link.)
             <ul>
               <li>In the bar at the bottom? Tap it.</li>
               <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></span> Three dots to the right of the address bar instead? Tap them, then tap <b>Share</b>.</li>
@@ -276,24 +326,166 @@ header,.foot{max-width:760px}
       </details>
       <p class="sub">Just want one app? Open it and do the same taps there: it gets its own icon, with its own saves. On a phone, each app also shows the steps the first time it opens. Everything runs on your device: pictures and work you make are never uploaded. When an app is updated, you get the new version the next time you open it online.</p>
     </div>
-  </details>
+  </section>
+<section class="howto dis" id="saves" aria-label="Your Saves and Settings" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>Your Saves and Settings</h2>
+      <p class="sub">These stay on this device. A Home Screen icon keeps its own saves and settings, apart from Safari’s, so do this in the place you use them.</p>
+      <h3><label for="disStart">Start Straight In</label></h3>
+      <p class="sub">Open one app as soon as Collabs starts from the Home Screen. Its ‹ Collabs button still brings you here.</p>
+      <div class="row"><select id="disStart"><option value="">No, show the list of apps</option></select></div>
+      <p class="msg sub" id="disStartMsg" role="status"></p>
+      <h3>Back Up My Saves</h3>
+      <p class="sub">Puts every app’s saved work and settings on this device into one file. Restore it in Collabs on the Home Screen, or on another phone, to carry on there. </p>
+      <div class="row"><button type="button" class="btn primary" id="disBackup">Back Up My Saves</button></div>
+      <p class="msg sub" id="disBackupMsg" role="status"></p>
+      <h3>Restore</h3>
+      <div class="row"><label class="btn pick">Choose a Saves File<input type="file" id="disFile" accept=".json,application/json"></label></div>
+      <div class="row" id="disConfirm" hidden><button type="button" class="btn primary" id="disRestore">Restore</button><button type="button" class="btn" id="disCancel">Cancel</button></div>
+      <p class="msg sub" id="disRestoreMsg" role="status"></p>
+    </div>
+  </section>
+<section class="howto" id="credits" aria-label="Credits" tabindex="-1" hidden>
+    <div class="howto-body group">
+      <h2>Collabs Credits</h2>
+      <p>Collabs is Collabs, made by Dave Schwartz with Claude.</p>
+      <h3>About This Version</h3>
+      <p><b>Collabs 0.1.0</b>, 29 Dec 2026. One bar at the top of every page, with Instructions, Saves, Credits, and Share, and a Show Me How page for adding Collabs to a Home Screen.</p>
+      <p class="sub">Each game is one HTML file that runs in your browser. Nothing you do in a game is uploaded.</p>
+    </div>
+  </section>
+<header>
+  <h1>Collabs</h1>
+  <p>Small games built from ideas pitched by invited collaborators. Each one runs in a phone or computer browser. The first games are on the way.</p>
+</header>
+<main>
+  <p class="inst" id="installRow" hidden><button type="button" class="btn primary" id="installBtn">Install Collabs</button></p>
   <nav class="list" aria-label="Apps">
 
   </nav>
-
-  <p class="more"><a href="#instructions">How to put an app on your phone or tablet</a></p>
 </main>
-<p class="foot">Each game is one HTML file that runs in your browser. Nothing you do in a game is uploaded.</p>
 <script>
 (function(){
-  /* open the steps for this device, and open Instructions when a link goes to it */
+  var ua=navigator.userAgent||'',iosD=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var standalone=navigator.standalone===true;try{standalone=standalone||matchMedia('(display-mode: standalone)').matches}catch(x){}
+  var get=function(k){try{return localStorage.getItem(k)}catch(x){return null}},put=function(k,v){try{localStorage.setItem(k,v);return true}catch(x){return false}};
+  if(standalone)try{sessionStorage.setItem('collabs:in','1')}catch(x){}
+  var folders=[].map.call(document.querySelectorAll('.app:not(.ext)'),function(a){return a.getAttribute('href').replace(/\/$/,'')});
+  /* Start Straight In: only when opened from the Home Screen, once per launch, and never when ?stay is in the address */
+  var start=get('collabs:start');
+  if(standalone&&start&&folders.indexOf(start)>=0&&!/[?&]stay\b/.test(location.search)){
+    var once=null;try{once=sessionStorage.getItem('collabs:started')}catch(x){}
+    if(!once){try{sessionStorage.setItem('collabs:started','1')}catch(x){}location.replace(start+'/');return}
+  }
+  var $=function(id){return document.getElementById(id)};
+  var sel=$('disStart');if(sel){if(folders.indexOf(start)>=0)sel.value=start;
+    sel.addEventListener('change',function(){var ok=sel.value?put('collabs:start',sel.value):(function(){try{localStorage.removeItem('collabs:start');return true}catch(x){return false}})();
+      $('disStartMsg').textContent=!ok?'This browser isn’t keeping settings, so this won’t be remembered.':sel.value?'Saved. Next time Collabs starts from the Home Screen, it opens '+sel.options[sel.selectedIndex].text+'.':'Saved. Collabs will open on the list of apps.';
+      try{sessionStorage.setItem('collabs:started','1')}catch(x){}})}
+  /* Back Up My Saves: every localStorage key on this site, in one file */
+  var stamp=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  var bk=$('disBackup');if(bk)bk.addEventListener('click',function(){
+    var m=$('disBackupMsg'),saves={},n=0;
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);saves[k]=localStorage.getItem(k);n++}}catch(x){m.textContent='This browser isn’t letting Collabs read saves, so there’s nothing to back up.';return}
+    var name='collabs-saves-'+stamp()+'.json',blob=new Blob([JSON.stringify({kind:'dis-saves',version:1,made:new Date().toISOString(),saves:saves},null,1)],{type:'application/json'});
+    var done=function(){m.textContent='Saved '+n+' item'+(n===1?'':'s')+' as '+name+'.'+(iosD?' It’s in Files, in Downloads, unless you chose somewhere else.':'')};
+    var file=null;try{file=new File([blob],name,{type:'application/json'})}catch(x){}
+    if(iosD&&file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).then(function(){m.textContent='Saved '+n+' item'+(n===1?'':'s')+' in '+name+'. Choose Save to Files if you haven’t.'},function(e){if(e&&e.name==='AbortError')m.textContent='Not saved.';else download()});return}
+    download();
+    function download(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);done()}
+  });
+  /* Restore: read the file here, check it, and ask before writing */
+  var pending=null,f=$('disFile');if(f)f.addEventListener('change',function(){
+    var m=$('disRestoreMsg'),file=f.files&&f.files[0];pending=null;$('disConfirm').hidden=true;if(!file)return;
+    file.text().then(function(t){
+      var o=null;try{o=JSON.parse(t)}catch(x){}
+      var s=o&&o.kind==='dis-saves'&&o.saves&&typeof o.saves==='object'&&!Array.isArray(o.saves)?o.saves:null,clean={},n=0;
+      if(s)for(var k in s)if(Object.prototype.hasOwnProperty.call(s,k)&&typeof s[k]==='string'&&k.length<=200){clean[k]=s[k];n++}
+      if(!n){m.textContent='That isn’t a Collabs saves file, or it’s empty. Nothing was changed.';f.value='';return}
+      pending=clean;var when=new Date(o.made);
+      m.textContent='This file has '+n+' saved item'+(n===1?'':'s')+(isNaN(when)?'':', made '+when.toLocaleDateString())+'. Restoring replaces saves with the same names on this device.';
+      $('disConfirm').hidden=false;$('disRestore').focus();
+    },function(){m.textContent='Couldn’t read that file. Nothing was changed.'});
+  });
+  var rs=$('disRestore');if(rs)rs.addEventListener('click',function(){
+    if(!pending)return;var ok=0,bad=0;for(var k in pending){if(put(k,pending[k]))ok++;else bad++}
+    pending=null;$('disConfirm').hidden=true;f.value='';
+    $('disRestoreMsg').textContent='Restored '+ok+' item'+(ok===1?'':'s')+'.'+(bad?' '+bad+' didn’t fit: this browser is out of room.':'')+' Open an app to carry on.';
+  });
+  var cn=$('disCancel');if(cn)cn.addEventListener('click',function(){pending=null;$('disConfirm').hidden=true;f.value='';$('disRestoreMsg').textContent='Nothing was changed.'});
+  /* Android: Chrome's own install prompt, as a button */
+  var prompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();prompt=e;$('installRow').hidden=standalone});
+  var ib=$('installBtn');if(ib)ib.addEventListener('click',function(){if(!prompt)return;prompt.prompt();prompt.userChoice.then(function(){$('installRow').hidden=true;prompt=null},function(){})});
+  window.addEventListener('appinstalled',function(){$('installRow').hidden=true});
+
+  /* open the steps for this device */
   var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
   var d=document.querySelector('.dev[data-dev="'+(ios?'ios':/Android/.test(u)?'android':'computer')+'"]');
   if(d){d.open=true;d.querySelector('summary').insertAdjacentHTML('beforeend','<span class="this">This device</span>')}
-  var h=document.getElementById('instructions');
-  function show(){if(location.hash==='#instructions')h.open=true}
-  window.addEventListener('hashchange',show);show();
-  document.querySelectorAll('a[href="#instructions"]').forEach(function(a){a.addEventListener('click',function(){h.open=true})});
+  /* the bar: Instructions, Saves and Credits open under it, one at a time; #instructions, #saves and #credits in the address open them too */
+  var bs=[].slice.call(document.querySelectorAll('.sitebar button[aria-controls]'));
+  function show(id,go){bs.forEach(function(b){var k=b.getAttribute('aria-controls'),on=k===id,s=document.getElementById(k);b.setAttribute('aria-expanded',on);s.hidden=!on;
+    if(on&&go){s.focus({preventScroll:true});s.scrollIntoView()}})}
+  bs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?'':b.getAttribute('aria-controls'),true)})});
+  function hash(){var k=location.hash.slice(1);if(bs.some(function(b){return b.getAttribute('aria-controls')===k}))show(k,true)}
+  window.addEventListener('hashchange',hash);hash();
+  /* 1.20.1: fit the bar to the screen, whatever the phone's font and text size: tighter, then smaller, then without the logo; 1.21.1: then with ‹ alone; 1.22: then icons alone */
+  var row=document.querySelector('#ribbon .rb-row');
+  function fit(){row.classList.remove('fit1','fit2','fit3','fit4','fit5');for(var i=1;i<6&&row.lastElementChild&&[].some.call(row.children,function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>document.documentElement.clientWidth-3||r.left<0)});i++)row.classList.add('fit'+i)}
+
+  (function(){
+    var b=document.querySelector('#ribbon .rb-new'),on=navigator.standalone===true;try{on=on||matchMedia('(display-mode: standalone)').matches}catch(x){}
+    if(!b||!on)return;b.hidden=false;
+    function say(t){var e=document.getElementById('fresh-toast');if(!e){e=document.createElement('div');e.id='fresh-toast';e.setAttribute('role','status');document.body.appendChild(e)}
+      setTimeout(function(){e.textContent=t},50);clearTimeout(say.t);say.t=setTimeout(function(){e.remove()},5000)}
+    try{if(sessionStorage.getItem('collabs:fresh')){sessionStorage.removeItem('collabs:fresh');say("Collabs is up to date: version 0.1.0.")}}catch(x){}
+    b.addEventListener('click',function(){
+      if(navigator.onLine===false){say('You’re offline. Connect to the internet, then try again.');return}
+      b.disabled=true;
+      fetch(location.pathname,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;try{sessionStorage.setItem('collabs:fresh','1')}catch(x){}location.reload()})
+        .catch(function(){b.disabled=false;say('That didn’t work. Check your connection, then try again.')});
+    });
+  })();
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+/* ---------- the ribbon: one bar at the top of every page of a site (1.18) ----------
+   The site build (web.js, ribbon()) writes the bar into the front page, the category pages and every app and game, whoever made
+   them; this script runs its Share button and fits the bar to a page it didn't make. It isn't part of an app's own file.
+   Share sends the page's public address, name and one-line description, all fixed when the site is built. It never reads the address
+   bar: a page's address can carry private things after ? or # (a family key, an invite). A page with no public address has no Share.
+   On a phone or tablet Share opens the device's own share sheet (Messages, Gmail and so on). On a computer, or where there is no
+   share sheet, a small panel offers Copy Link, Email and, on a phone, Text Message. */
+function siteRibbon(){
+  const d=document,bar=d.getElementById('ribbon');if(!bar)return;
+  /* an app's own page can have padding or a width limit: stretch the bar across the screen anyway */
+  if(bar.classList.contains('in-app')&&!bar.classList.contains('in-game')){
+    const fit=()=>{bar.style.margin=bar.style.width='';const w=d.documentElement.clientWidth,r=bar.getBoundingClientRect(),cs=getComputedStyle(d.body),top=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.marginTop)||0);
+      if(Math.abs(r.left)>0.5||Math.abs(r.width-w)>0.5){bar.style.width=w+'px';bar.style.marginLeft=-r.left+'px'}
+      if(top>0){bar.style.marginTop=-top+'px';bar.style.marginBottom=top+'px'}};
+    fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);   /* the page below isn't drawn yet the first time */
+  }
+  const btn=bar.querySelector('[data-share]'),box=d.getElementById('ribbon-share');if(!btn||!box)return;
+  const url=btn.dataset.url,title=btn.dataset.title,text=btn.dataset.text,msg=box.querySelector('[role=status]'),q=encodeURIComponent;
+  const phone=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(x){return false}})();
+  const open=on=>{box.hidden=!on;btn.setAttribute('aria-expanded',on);if(on){msg.textContent='';box.querySelector('button,a').focus()}};
+  const body=(text?text+'\n\n':'')+url;
+  box.querySelector('[data-by=email]').href='mailto:?subject='+q(title)+'&body='+q(body);
+  const sms=box.querySelector('[data-by=text]');sms.href='sms:?&body='+q(title+'\n'+url);sms.hidden=!phone;
+  btn.addEventListener('click',async()=>{
+    if(!box.hidden){open(false);return}
+    if(phone&&navigator.share){try{await navigator.share({title,text:text||title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    open(true);
+  });
+  box.querySelector('[data-by=copy]').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(url);msg.textContent='Link copied. Paste it into an email or a text.'}
+    catch(x){const f=box.querySelector('input');f.focus();f.select();msg.textContent='Copy the link in the box above.'}
+  });
+  box.querySelector('[data-by=close]').addEventListener('click',()=>{open(false);btn.focus()});
+  /* keys typed here are for the panel, not for a game underneath */
+  bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){open(false);btn.focus()}e.stopPropagation()});
+  d.addEventListener('pointerdown',e=>{if(!box.hidden&&!bar.contains(e.target))open(false)});
+}
+
+siteRibbon();
 })();
 </script>
 </body>

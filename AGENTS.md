@@ -21,23 +21,24 @@ Until then, a draft stays off this repository. The repository is public, so anyt
 
 - `src/` holds the published copy of each game: one HTML file per game.
 - `site.json` lists the games: which file, which folder, and the name and colour for games that don't carry a spec.
-- `tools/` is the build tool, from HTML App Generator's kit. It needs Node 18 or later and nothing to install. Keep it in step with the copy in web-mobile-apps.
-- The game folders, `index.html` (the front page) and `README.md` are **built**. Never edit them by hand: every build rewrites them.
+- `tools/` is the build tool, from Manifest's kit (1.24). It needs Node 18 or later and nothing to install. Keep it in step with the copy in web-mobile-apps, except `tools/tests/house-rules.json`, which is this site's own.
+- The game folders, `install/`, `index.html` (the front page), `manifest.webmanifest`, the icons, and `README.md` are **built**. Never edit them by hand: every build rewrites them.
 - `HOUSE-RULES.md` lists the rules every game follows. Read it. It's a copy of the file in web-mobile-apps and RIT Drive `Claude Apps`; change it there and copy it here, never only here. Rules 1 to 18 apply to every game on this site. Read rules 16 and 17 as meaning this site and this repository. A Networked games section applies only to a game that goes online. A section for games built from other people's ideas is still to be agreed; until it is, "Before a game goes here" below is the rule.
 
 ## Add a game
 
 1. Check the game against `HOUSE-RULES.md`. Open it in a browser and check the console shows no errors.
 2. Choose a folder name: lowercase letters, digits and hyphens.
-3. Save the file as `src/<folder>.html`.
+3. Save the file as `src/<folder>.html`. The build puts one bar at the top of every page, with the way back and Share, so never put that bar in the game's own file.
 4. If it's the first game, take "The first games are on the way." out of `tagline` in `site.json`.
 5. Add it to `site.json`, inside `"apps"`, with `"section": "Games"`:
    ```json
    {"file": "src/<folder>.html", "folder": "<folder>", "code": "ABC", "name": "Game Name",
     "tagline": "One plain sentence about the game.", "accent": "#B5542D", "section": "Games"}
    ```
+   Then raise `version` and `date`, and rewrite `changes`, under `"app"` in `site.json`.
 6. Build, from the repository's top folder: `node tools/cli.js site site.json .`
-7. Check it at a phone size (390 px wide) and a desktop size, in light and dark mode, with no console errors. If Playwright is available, run `python3 tools/tests/phones.py .` and `python3 tools/tests/house_rules.py . <folder>`.
+7. Check it at a phone size (390 px wide) and a desktop size, in light and dark mode, with no console errors. If Playwright is available, run `python3 tools/tests/house_rules.py . <folder>`. `tools/tests/phones.py` needs TIG on the site, so run it on a copy of this repository in another folder, with `src/tig.html` from web-mobile-apps added to that copy's `src/` and `site.json` and the copy rebuilt. Never commit TIG here.
 8. Run `git status`. It should list only the files you meant to change. Commit and push to `main`.
 9. Tell Dave the new address.
 
