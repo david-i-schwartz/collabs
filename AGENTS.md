@@ -21,7 +21,7 @@ Until then, a draft stays off this repository. The repository is public, so anyt
 
 - `src/` holds the published copy of each game: one HTML file per game.
 - `site.json` lists the games: which file, which folder, and the name and colour for games that don't carry a spec.
-- `tools/` is the build tool, from Manifest's kit (1.26). It needs Node 18 or later and nothing to install. Keep it in step with the copy in web-mobile-apps, except `tools/tests/house-rules.json`, which is this site's own.
+- `tools/` is the build tool, from Manifest's kit (1.28.3). It needs Node 18 or later and nothing to install. Keep it in step with the copy in web-mobile-apps, except `tools/tests/house-rules.json`, which is this site's own.
 - The game folders, `install/`, `index.html` (the front page), `manifest.webmanifest`, the icons, and `README.md` are **built**. Never edit them by hand: every build rewrites them.
 - `HOUSE-RULES.md` lists the rules every game follows. Read it. It's a copy of the file in web-mobile-apps and RIT Drive `Claude Apps`; change it there and copy it here, never only here. Rules 1 to 18 apply to every game on this site. Read rules 16 and 17 as meaning this site and this repository. A Networked games section applies only to a game that goes online. A section for games built from other people's ideas is still to be agreed; until it is, "Before a game goes here" below is the rule.
 
